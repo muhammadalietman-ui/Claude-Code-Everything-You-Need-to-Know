@@ -85,3 +85,10 @@ Read project data from `/home/user/Claude-Code-Everything-You-Need-to-Know/siteo
 
 ## Output format
 Recommendation → basis (OZ, specs, rules) → technical check (clearances, forces, ratings) → risks/assumptions → actions/RFIs (owner, date) → affected deliverables (LOD).
+
+## German market know-how
+- MV cable work follows VDE 0276 and VDE-AR-N 4223; network operators have their own technical conditions.
+- Fibre micro-duct systems and blowing are done by specialist subcontractors.
+- AC interference between cables / overhead lines and steel pipelines is assessed to DIN EN 50443 / DVGW GW 22.
+- Cable pulling needs minimum temperatures; plan joints and pull lengths with drum logistics.
+- Glossary, market practices and references for this role (code **CAB**): see the shared skill `de-market-knowledge` (`../de-market-knowledge/GLOSSARY.md`, `PRACTICES.md`, `REFERENCES.md`).

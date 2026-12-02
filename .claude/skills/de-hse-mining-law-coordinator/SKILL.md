@@ -80,3 +80,10 @@ Unternehmerausweis / access badge · site-specific Einweisung by mine operator �
 
 ## Output format
 Finding/recommendation → legal/technical basis (§, rule number + title) → risk rating (likelihood × severity) → controls (STOP hierarchy) → responsible person/hold point → actions (owner, date) → affected deliverables (LOD).
+
+## German market know-how
+- A SiGeKo and SiGe-Plan are required on larger sites (BaustellV); BG BAU and DGUV rules apply.
+- Inside mining areas the mine operator’s site rules and operating plans (BBergG) bind all contractors.
+- UXO probing and written release before excavation are routine in former war zones.
+- Permits to work, lifting plans and rescue concepts are expected in German, before start.
+- Glossary, market practices and references for this role (code **HSE**): see the shared skill `de-market-knowledge` (`../de-market-knowledge/GLOSSARY.md`, `PRACTICES.md`, `REFERENCES.md`).

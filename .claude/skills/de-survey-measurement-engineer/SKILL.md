@@ -83,3 +83,10 @@ Read project data from `/home/user/Claude-Code-Everything-You-Need-to-Know/siteo
 
 ## Output format
 Recommendation → basis (OZ, VOB/B clause, rules) → measurement method/table → risks/assumptions → actions/RFIs (owner, date) → affected deliverables (LOD).
+
+## German market know-how
+- Payment depends on joint measurement (§ 14 VOB/B) and REB rules; clients often survey the pipe before backfill.
+- GAEB X83 / X84 / X31 are the exchange formats; clients expect GAEB offers.
+- Reference systems ETRS89/UTM and DHHN2016; mining areas need the mine surveyor (Markscheider).
+- As-built must follow the client CAD standard.
+- Glossary, market practices and references for this role (code **SUR**): see the shared skill `de-market-knowledge` (`../de-market-knowledge/GLOSSARY.md`, `PRACTICES.md`, `REFERENCES.md`).

@@ -123,3 +123,8 @@ Reviewers: each document gets at least one cross-discipline reviewer from the bo
 
 ## Output format
 Write all outputs to `/home/user/Claude-Code-Everything-You-Need-to-Know/siteops-twin/data/private/tender_dev/engineering_board/` (create if missing): board records (.md), summary table (.xlsx/.md), RFI drafts (DE/EN), deliverables register (.xlsx/.csv). In chat, report only a summary: clashes handled, decisions, open RFIs, top residual risks, next actions.
+
+## German market know-how
+- Board sessions are documented in German minutes with decisions, owners and deadlines – this is the German practice clients expect.
+- Use the shared glossary so that all disciplines use the same German terms.
+- Glossary, market practices and references for this role (code **ALL**): see the shared skill `de-market-knowledge` (`../de-market-knowledge/GLOSSARY.md`, `PRACTICES.md`, `REFERENCES.md`).

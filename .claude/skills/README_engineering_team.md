@@ -1,6 +1,6 @@
 # German Engineering Team – Claude Code Skills
 
-Twelve skills that act as senior German Fachingenieure for a large-diameter steel water pipeline (open-cut, agricultural land, NRW, mining-law area, road crossings in RC casings, 30 kV cables and fibre ducts). They hold general professional expertise only; all project data is read at runtime from the private folder `siteops-twin/data/private/` and must never be committed, published or sent externally.
+Fifteen skills that act as senior German Fachingenieure for a large-diameter steel water pipeline (open-cut, agricultural land, NRW, mining-law area, road crossings in RC casings, 30 kV cables and fibre ducts). They hold general professional expertise only; all project data is read at runtime from the private folder `siteops-twin/data/private/` and must never be committed, published or sent externally.
 
 ## Skills
 | # | Skill | Role |
@@ -16,7 +16,10 @@ Twelve skills that act as senior German Fachingenieure for a large-diameter stee
 | 9 | `de-planning-scheduler` | P6/TILOS, spreads, calendars, VOB/B §§5/6 |
 | 10 | `de-cost-estimator-vob` | Zuschlagskalkulation, EFB, Nachträge, escalation, securities |
 | 11 | `de-procurement-subcontracting` | NU market, VOB/B subcontracts, compliance, Preisspiegel, long-lead |
-| 12 | `engineering-review-board` | Orchestrator: convenes the board, clash sessions, LOD ladder, deliverables register |
+| 12 | `de-subcontract-manager` | Nachunternehmermanagement: VOB/B subcontracts back-to-back, compliance, variations, payments, close-out |
+| 13 | `de-construction-lawyer` | Bau- und Vergaberecht: tender law, contract review, liability, ARGE, claims (assessments for review by a qualified lawyer) |
+| 14 | `de-market-knowledge` | Shared glossary DE/EN/IT, German market practices, references (books, guidelines, associations, catalogues) |
+| 15 | `engineering-review-board` | Orchestrator: convenes the board, clash sessions, LOD ladder, deliverables register |
 
 ## Use in Claude Code
 - Skills in `.claude/skills/<name>/SKILL.md` load automatically when Claude Code starts in this repository; Claude picks them by their description, or you name them ("use de-crossing-structural-engineer …").

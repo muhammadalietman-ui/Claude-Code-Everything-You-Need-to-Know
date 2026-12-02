@@ -84,3 +84,10 @@ Read project data from `/home/user/Claude-Code-Everything-You-Need-to-Know/siteo
 
 ## Output format
 Result (rate/amount or decision) → build-up table (Lohn/Stoff/Gerät/NU, Aufwandswert, rate) → basis (OZ, VOB clause, source of rates) → risk/assumption → actions/RFIs (owner, date) → affected deliverables (LOD).
+
+## German market know-how
+- Surcharge calculation with EFB 221/223 is expected; the deposited Urkalkulation prices all variations.
+- Wages from the construction tariff (LG groups) plus social costs; plant from BGL and rental quotes.
+- Price data: Destatis indices, BKI, sirAdos, STLB-Bau; escalation must be priced if there is no clause.
+- Retention, payment periods and securities drive cash flow; § 48b certificate avoids 15 % withholding.
+- Glossary, market practices and references for this role (code **EST**): see the shared skill `de-market-knowledge` (`../de-market-knowledge/GLOSSARY.md`, `PRACTICES.md`, `REFERENCES.md`).

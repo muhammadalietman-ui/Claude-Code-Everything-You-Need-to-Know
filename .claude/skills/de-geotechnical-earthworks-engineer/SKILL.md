@@ -97,3 +97,11 @@ Client data must never be committed, published or sent externally. Never invent 
 
 ## Output format
 Recommendation → basis (documents, OZ, rules) → calculation/assessment summary (parameters, partial factors) → risks and assumptions → actions/RFIs (owner, date) → affected deliverables (LOD).
+
+## German market know-how
+- Homogenbereiche (DIN 18300) replaced Bodenklassen; quantities and prices are per Homogenbereich.
+- Ground reports often cover only parts of the route; price assumptions and ask for missing investigations.
+- Dewatering needs a water-law permit; discharge limits and fees can drive the method.
+- Shoring is rented from national suppliers; DIN 4124 slope rules apply without proof.
+- Reuse of soil follows the Ersatzbaustoffverordnung (since 2023).
+- Glossary, market practices and references for this role (code **GEO**): see the shared skill `de-market-knowledge` (`../de-market-knowledge/GLOSSARY.md`, `PRACTICES.md`, `REFERENCES.md`).

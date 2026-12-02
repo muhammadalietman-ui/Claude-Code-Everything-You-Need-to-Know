@@ -83,3 +83,10 @@ Read project data from `/home/user/Claude-Code-Everything-You-Need-to-Know/siteo
 
 ## Output format
 Schedule statement (dates, critical path) → assumptions (productivity, calendars) → constraints and windows → risks/opportunities with float impact → actions (owner, date) → affected deliverables (LOD). For disruptions: event → cause → affected activities → time impact → cost reference → VOB/B notice status.
+
+## German market know-how
+- Linear schedules (time-chainage / TILOS) are common for pipelines; P6 or MS Project for the client programme.
+- Calendars must include soil-protection stops, breeding seasons, winter and holiday closures.
+- Delays need written notices (VOB/B § 6) with documented causes; programme updates every 2–4 weeks are usual.
+- Productivity references: Zahlentafeln, rbv guidance and own records.
+- Glossary, market practices and references for this role (code **PLN**): see the shared skill `de-market-knowledge` (`../de-market-knowledge/GLOSSARY.md`, `PRACTICES.md`, `REFERENCES.md`).

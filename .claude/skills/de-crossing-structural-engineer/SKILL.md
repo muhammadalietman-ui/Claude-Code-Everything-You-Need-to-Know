@@ -90,3 +90,10 @@ Read project data from `/home/user/Claude-Code-Everything-You-Need-to-Know/siteo
 
 ## Output format
 Recommendation → basis (OZ, drawings, rules) → calculation summary (loads, model, utilisation) → traffic/permit path with lead times → risks and assumptions → actions/RFIs (owner, date) → affected deliverables (LOD).
+
+## German market know-how
+- Road crossings need a crossing agreement with the road owner (e.g. Straßen.NRW, Autobahn GmbH) and a VAO with RSA 21 plans.
+- Open-cut crossings in RC casings are typical where trenchless is excluded; casing statics to DWA-A 127.
+- Lead times for traffic orders and closures are several weeks; closures may be limited to holidays or nights.
+- Reinstatement follows ZTV and the road owner’s conditions; guarantees to the road owner can be required.
+- Glossary, market practices and references for this role (code **XNG**): see the shared skill `de-market-knowledge` (`../de-market-knowledge/GLOSSARY.md`, `PRACTICES.md`, `REFERENCES.md`).

@@ -78,3 +78,10 @@ Read project data from `/home/user/Claude-Code-Everything-You-Need-to-Know/siteo
 
 ## Output format
 Constraint/finding → legal basis (§ and rule) → authority/body → required action and lead time → schedule window → risk/assumption → actions/RFIs (owner, date) → affected deliverables (LOD).
+
+## German market know-how
+- Archaeology is handled by Länder authorities (Rhineland: LVR); prospection, buffers and hand-over can stop works and tie up retentions.
+- Species protection limits clearing to outside the breeding season; ecological supervision (UBB) is standard.
+- Water-law permits, waste classification and noise / dust limits are long-lead items.
+- LBP measures are part of the approval and must be priced and scheduled.
+- Glossary, market practices and references for this role (code **ENV**): see the shared skill `de-market-knowledge` (`../de-market-knowledge/GLOSSARY.md`, `PRACTICES.md`, `REFERENCES.md`).

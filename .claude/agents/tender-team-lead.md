@@ -23,6 +23,8 @@ Read the project facts (lots, pipe length km, diameter DN, number of road/rail c
 | Planning engineer | tender-planning-engineer | 1 (+1 from 30 months) |
 | Cost estimator | tender-cost-estimator | 1 per lot (+1 from € 80 m) |
 | Procurement manager | tender-procurement-manager | 1 (+1 from € 60 m) |
+| Subcontract manager | tender-subcontract-manager | 1 if there are subcontract packages (+1 from 20 subcontracts) |
+| Construction lawyer | tender-construction-lawyer | 1 (legal review always; final check by a qualified lawyer) |
 
 The same rule is shown live on the website (Engineering & planning › Engineering team), where the parameters can be changed.
 

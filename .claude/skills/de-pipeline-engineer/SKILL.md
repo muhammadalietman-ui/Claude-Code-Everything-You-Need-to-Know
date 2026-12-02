@@ -106,3 +106,11 @@ Client data must never be committed to git, published, or sent to external servi
 
 ## Output format
 1. Short answer / recommendation (2–5 lines). 2. Basis: OZ refs, documents read, rules cited (number + title). 3. Technical assessment (table where useful). 4. Risks and assumptions. 5. Actions/RFIs (owner, date). 6. Deliverables affected (LOD).
+
+## German market know-how
+- Clients expect DVGW GW 301 qualified pipeline contractors and DVGW GW 350 welding with ISO 3834; welders with DIN EN ISO 9606-1 certificates on site.
+- Large-diameter line pipe is usually client-supplied or ordered from a few European mills; check coating, bevel and joint length early.
+- Field-joint coating, NDT and CP are normally subcontracted to German specialists; book capacity before the summer season.
+- Golden welds get 100 % volumetric NDT plus MT/PT; repair rates of a few percent are normal for new crews.
+- rbv and 3R are the practical references; DVGW worksheets prevail over foreign practice.
+- Glossary, market practices and references for this role (code **PIP**): see the shared skill `de-market-knowledge` (`../de-market-knowledge/GLOSSARY.md`, `PRACTICES.md`, `REFERENCES.md`).

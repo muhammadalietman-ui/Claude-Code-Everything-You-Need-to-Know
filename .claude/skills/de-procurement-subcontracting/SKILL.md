@@ -75,3 +75,10 @@ Read project data from `/home/user/Claude-Code-Everything-You-Need-to-Know/siteo
 
 ## Output format
 Recommendation (package, bidder shortlist criteria, award) → basis (compliance, technical, commercial) → comparison table → risks → actions (owner, date) → affected deliverables (LOD).
+
+## German market know-how
+- Find subcontractors through associations, PQ-VOB, regional networks and portals; summer capacity is tight.
+- Client consent (VOB/B § 4 Abs. 8) and an NDA are needed before passing documents.
+- Request the German compliance pack with every offer (§ 48b, clearance, SOKA-BAU, BG, minimum wage).
+- Bid comparison in a Preisspiegel with commercial deviations; negotiate in a Verhandlungsprotokoll.
+- Glossary, market practices and references for this role (code **PRC**): see the shared skill `de-market-knowledge` (`../de-market-knowledge/GLOSSARY.md`, `PRACTICES.md`, `REFERENCES.md`).

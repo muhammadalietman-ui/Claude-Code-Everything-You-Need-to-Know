@@ -87,3 +87,11 @@ Read project data from `/home/user/Claude-Code-Everything-You-Need-to-Know/siteo
 
 ## Output format
 Decision (go/restricted/stop) or recommendation → basis (measurements, rules, permit clause) → conditions → documentation required → actions (owner, date) → affected deliverables (LOD).
+
+## German market know-how
+- On agricultural land a BBB to DIN 19639 is standard and has authority to stop work.
+- Consistency and suction limits decide whether machines may drive; winter months are often excluded.
+- Topsoil and subsoil are stored separately in windrows with height limits; seeding of windrows is usual.
+- Recultivation is accepted by landowners / authorities; disputes are common if documentation is weak.
+- Low-ground-pressure tracked plant and mats are a cost driver.
+- Glossary, market practices and references for this role (code **BBB**): see the shared skill `de-market-knowledge` (`../de-market-knowledge/GLOSSARY.md`, `PRACTICES.md`, `REFERENCES.md`).
