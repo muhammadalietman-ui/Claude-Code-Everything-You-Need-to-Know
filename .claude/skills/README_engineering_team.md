@@ -2,13 +2,17 @@
 
 Fifteen skills that act as senior German Fachingenieure for a large-diameter steel water pipeline (open-cut, agricultural land, NRW, mining-law area, road crossings in RC casings, 30 kV cables and fibre ducts). They hold general professional expertise only; all project data is read at runtime from the private folder `siteops-twin/data/private/` and must never be committed, published or sent externally.
 
+Each role skill is a package: `SKILL.md` (work procedure, decision rules, quality gate) plus `STANDARDS.md`, `METHODS.md` (formulas, worked examples), `PRODUCTION_RATES.md`, `LV_POSITION_PLAYBOOK.md` and `CHECKLISTS.md`.
+
 ## Skills
 | # | Skill | Role |
 |---|---|---|
-| 1 | `de-pipeline-engineer` | Rohrleitungsbau: steel pipe, welding, NDT, coating, CP, lowering-in, testing |
+| 1 | `de-pipeline-engineer` | Rohrleitungsbau (gas + water): handling, bending, lowering-in, buoyancy, coating, testing, drying |
+| 1a | `de-welding-ndt-specialist` | WPS/WPQR, welder qualification, welds/day, NDT, repair rates, H2 hardness |
 | 2 | `de-geotechnical-earthworks-engineer` | Trenches, Homogenbereiche, Verbau, bedding, compaction, dewatering, buoyancy |
 | 3 | `de-soil-protection-expert` | Bodenkundliche Baubegleitung, DIN 19639/19731, recultivation |
-| 4 | `de-crossing-structural-engineer` | Open-cut road crossings, RC casings, statics, RSA 21, agreements |
+| 4 | `de-crossing-structural-engineer` | Open-cut and casing crossings (roads, rail, water, existing HP lines), statics, RSA 21, agreements |
+| 4a | `de-trenchless-engineer` | HDD, Direct Pipe, microtunnel, pipe jacking, auger bore, ram, pilot pipe |
 | 5 | `de-cable-ducts-engineer` | 30 kV cables, fibre micro-ducts, earthing, AC interference |
 | 6 | `de-survey-measurement-engineer` | Survey, Aufmaß VOB/B §14, REB, GAEB, Markscheider, as-built |
 | 7 | `de-hse-mining-law-coordinator` | HSE, SiGeKo, BBergG/Betriebsplan, lifting, UXO, rescue |
