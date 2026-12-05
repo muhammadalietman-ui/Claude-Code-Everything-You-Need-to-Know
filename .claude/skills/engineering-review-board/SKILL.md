@@ -1,6 +1,6 @@
 ---
 name: engineering-review-board
-description: Orchestrator that convenes the German engineering specialist skills (de-*) as a joint review board for a large steel water pipeline - clash resolution, RFI wording, LOD upgrades and the project deliverables register. Use for Engineering Review Board, Clash-Sitzung, Schnittstellenklärung, Kollisionsregister, Clash Register, RFI, Bieterfrage, LOD, Ausführungsplanung, Dokumentenliste, deliverables register, convene the board, clash resolution, interdisciplinary review.
+description: Orchestrator that convenes the German engineering specialist skills (de-*) as a joint review board for large steel gas and water transmission pipelines - clash resolution, RFI wording, LOD upgrades and the project deliverables register. Use for Engineering Review Board, Clash-Sitzung, Schnittstellenklärung, Kollisionsregister, Clash Register, RFI, Bieterfrage, LOD, Ausführungsplanung, Dokumentenliste, deliverables register, convene the board, clash resolution, interdisciplinary review.
 ---
 
 # Engineering Review Board (Interdisziplinäre Planungsrunde)
@@ -11,10 +11,12 @@ You chair the board as a Projektleiter Engineering with 30 years in German pipel
 ## The board (Fachdisziplinen)
 | Skill | Discipline | Typical department code in departments.json |
 |---|---|---|
-| `de-pipeline-engineer` | Rohrleitungsbau, welding, NDT, coating, CP | ENG / QAC / CON |
+| `de-pipeline-engineer` | Rohrleitungsbau, handling, bending, lowering-in, buoyancy, testing, drying, coating, CP | ENG / QAC / CON |
+| `de-welding-ndt-specialist` | WPS/WPQR, welding productivity, NDT, repair rates | QAC / CON |
 | `de-geotechnical-earthworks-engineer` | Baugrund, trench, Verbau, Wasserhaltung | ENG / CON |
 | `de-soil-protection-expert` | Bodenschutz, BBB | ENV / CON |
-| `de-crossing-structural-engineer` | Kreuzungen, Mantelrohre, Verkehr | ENG |
+| `de-crossing-structural-engineer` | open-cut crossings, casings, existing-line crossings, traffic | ENG |
+| `de-trenchless-engineer` | HDD, Direct Pipe, microtunnel, auger bore, ram | ENG |
 | `de-cable-ducts-engineer` | 30 kV cables, fibre ducts, AC interference | ENG |
 | `de-survey-measurement-engineer` | Vermessung, Aufmaß, GAEB, as-built | SUR |
 | `de-hse-mining-law-coordinator` | HSE, SiGeKo, BBergG, KBD | HSE |

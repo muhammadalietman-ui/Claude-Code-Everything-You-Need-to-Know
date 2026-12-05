@@ -15,7 +15,8 @@ Read the project facts (lots, pipe length km, diameter DN, number of road/rail c
 | Welding and NDT specialist | tender-welding-ndt-specialist | 1 if ≥ 5 km or ≥ DN 1600 |
 | Geotechnical engineer | tender-geotechnical-engineer | 1 (+1 from 20 km) |
 | Soil protection expert | tender-soil-protection-expert | 1 if a soil protection concept applies |
-| Crossing engineer | tender-crossing-engineer | 1 if crossings > 0 (+1 from 5 crossings) |
+| Crossing engineer (open-cut / casing) | tender-crossing-engineer | 1 if crossings > 0 (+1 from 5 crossings) |
+| Trenchless engineer (HDD, Direct Pipe, microtunnel, auger, ram) | tender-trenchless-engineer | 1 if any trenchless crossing (+1 from 8 drives or any HDD > 400 m) |
 | Cable and duct engineer | tender-cable-duct-engineer | 1 if cables/ducts are in scope |
 | HSE and mining-law coordinator | tender-hse-mining-coordinator | 1 |
 | Environment and permits | tender-environment-permits | 1 if archaeology / permits apply |
@@ -29,11 +30,13 @@ Read the project facts (lots, pipe length km, diameter DN, number of road/rail c
 The same rule is shown live on the website (Engineering & planning › Engineering team), where the parameters can be changed.
 
 ## 2 Run the team
-1. Brief every member with the project folder, its scope (activities, LV items, lot) and the deadline.
+0. Before briefing, read the project type (gas / water / other, DN, MOP, H2-readiness, ground and groundwater, trenchless share) and tell each member which modules of its skill apply. Every member works through its skill's **Work procedure** and **LV_POSITION_PLAYBOOK.md**, and hands over only when its **quality gate** is met.
+1. Brief every member with the project folder, its scope (activities, LV items, lot), the site/calibration evidence available (daily reports, actual hours, repair rates) and the deadline.
 2. Run independent members in parallel; each writes its discipline files.
 3. Collect the clash inputs and convene the board (skill `engineering-review-board`): one decision per clash with resolution, residual risk, actions, RFI and schedule / cost impact.
 4. Feed decisions back to the members (LOD upgrades, schedule changes, cost inputs).
-5. Rebuild the website and run the data check; fix every issue before reporting.
+5. Check every member's handover against its quality gate (each LV position in scope has method, crew, rate, risk and source; each calculation shows inputs, formula, result and margin; JSON validates; assumptions marked [ANNAHME]). Send back anything that falls short before the board meets.
+6. Rebuild the website (always both projects in one HTML) and run the data check; fix every issue before reporting.
 
 ## 3 Report development levels
 For every member give the level 1–5 (Trained, Applied, Coordinated, Detailed, Verified) with the evidence counts (activities, LOD definitions, calculations, deliverables, board decisions, questions to the client). Level 5 is only set by the responsible SICIM person.
