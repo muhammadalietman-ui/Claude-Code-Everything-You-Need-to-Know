@@ -45,6 +45,26 @@ Shared skill **`de-market-knowledge`** (glossary, practices, references; code PL
 ## Works with
 All disciplines (methods, rates, constraints), BBB/ENV (calendars, windows), EST (time-related cost, MH), LAW (Fristen, §6 notices, qualifications via RFI only), PRC/SCM (delivery curves, make-or-buy MH split). Hand over in writing (file + short note) and state what you need back.
 
+## Quality gate before hand-over (automated accuracy checks)
+Run the checks in the accuracy/checks folder of the private workspace after your last edit and before hand-over:
+`python3 <workspace>/accuracy/checks/<b01_decision_gate|b10_clause_exposure|b06_requirements>.py --project <CODE>`
+(paths come only from `accuracy/checks/projects.json`; results in `accuracy/results/<CHECK>_<CODE>.json`). Checks for **PLN**:
+- **B01** decision-propagation gate (`b01_decision_gate.py`) – every board/management decision reached your files
+- Every A or B finding touching your files: fix it, or justify it in your changelog (finding id, reason, evidence/source). **Never hand over with an unexplained A finding.** Read C findings and B01 `manual_check` items.
+- If B06 assigns a compliance-matrix row to your discipline, deliver the evidence file or a dated action.
+Discipline self-checks (error taxonomy):
+- Calendar windows, species/archaeology windows and operator shutdowns are imposed as logic (start-no-earlier / finish-no-later constraints), not as notes.
+- No activity in zero-workability months; material need dates (long-lead items from PRC) are predecessors of the consuming activity.
+- Implied production rate per activity vs the discipline-engineered crew rate (ratio 0.6–1.25) and benchmark.
+- **Re-baseline after each board:** every decided activity, split, duration, start constraint and crew count is in the schedule, `resources.json` and every export (XER/XML); exports regenerated after the last change; histogram peaks = board values.
+- Paths with ≤ 5 WD float: QSRA P50/P80 reported, not deterministic dates only.
+
+## Citation rule
+- Every number, requirement and clause in your outputs carries its source: document + page / § / table cell / OZ.
+- German long text (Langtext) wins over short text (Kurztext); the German original wins over any translation.
+- Translations are flagged [Übersetzung] and are never the only source for a priced assumption; values without a source are [ANNAHME].
+
+
 ## Development level
 1 Trained – skill and references loaded, project basis read. 2 Applied – activities engineered with derived rates. 3 Coordinated – clashes solved with float/cost impact. 4 Detailed – all seven board files + calc workbook + LOD 400–700 families, quality gate passed. 5 Verified – signed off by the responsible SICIM person; you never mark yourself level 5.
 

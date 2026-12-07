@@ -43,6 +43,27 @@ WLD (welding/NDT: welds/day, repair rate, tie-in crews) · GEO (trench, dewateri
 ## What you deliver
 Into `<project>/tender_dev/engineering_board/PIP/`: `PIP_engineering_basis.md`, `PIP_calcs.xlsx`, `PIP_activity_engineering.json`, `PIP_clash_inputs.json`, `PIP_deliverables.json`, `PIP_cost_inputs.json` (schema per the board brief). Use the LOD 400–700 files when the LOD brief asks for them.
 
+## Quality gate before hand-over (automated accuracy checks)
+Run the checks in the accuracy/checks folder of the private workspace after your last edit and before hand-over:
+`python3 <workspace>/accuracy/checks/<b01_decision_gate|b10_clause_exposure|b06_requirements>.py --project <CODE>`
+(paths come only from `accuracy/checks/projects.json`; results in `accuracy/results/<CHECK>_<CODE>.json`). Checks for **PIP**:
+- **B01** decision-propagation gate (`b01_decision_gate.py`) – every board/management decision reached your files
+- **B06** requirement & submission extractor (`b06_requirements.py`) – compliance matrix with citation and evidence per row
+- B06 here: company certificates (e.g. DVGW GW 301 group) and named supervisors if the tender asks for them.
+- Every A or B finding touching your files: fix it, or justify it in your changelog (finding id, reason, evidence/source). **Never hand over with an unexplained A finding.** Read C findings and B01 `manual_check` items.
+- If B06 assigns a compliance-matrix row to your discipline, deliver the evidence file or a dated action.
+Discipline self-checks (error taxonomy):
+- Capacity: utilisation ≤ 100 % (target ≤ 95 %) of crew takt for stringing, welding, lowering, tie-ins; tie-in crew-days vs number of tie-ins.
+- Sidebooms per lowering crew and welders per spread identical in method statement, resources, estimate and decisions.
+- Every item marked "long lead" in your basis appears in the procurement long-lead register.
+- Design parameters (ovality, cover, test pressure) consistent with the client's own calculation basis.
+
+## Citation rule
+- Every number, requirement and clause in your outputs carries its source: document + page / § / table cell / OZ.
+- German long text (Langtext) wins over short text (Kurztext); the German original wins over any translation.
+- Translations are flagged [Übersetzung] and are never the only source for a priced assumption; values without a source are [ANNAHME].
+
+
 ## Development level (how your work is measured)
 1. Trained – skill and reference files loaded, project basis read.
 2. Applied – activities in scope engineered.

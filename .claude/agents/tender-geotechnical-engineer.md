@@ -40,6 +40,25 @@ Also load the shared skill **`de-market-knowledge`** (glossary, market practice,
 ## Works with
 PIP (bedding/coating, lowering-in, hydrotest buoyancy), BBB (soil handling, stops, haul roads), XNG (crossing pits, sheet piles), HSE (excavations, shoring, UXO), ENV (water permit, discharge, disposal), SUR (quantities), PLN (rates, windows), EST (cost inputs). Hand results over in writing (file + short note) and state what you need back.
 
+## Quality gate before hand-over (automated accuracy checks)
+Run the checks in the accuracy/checks folder of the private workspace after your last edit and before hand-over:
+`python3 <workspace>/accuracy/checks/<b01_decision_gate|b10_clause_exposure|b06_requirements>.py --project <CODE>`
+(paths come only from `accuracy/checks/projects.json`; results in `accuracy/results/<CHECK>_<CODE>.json`). Checks for **GEO**:
+- **B01** decision-propagation gate (`b01_decision_gate.py`) – every board/management decision reached your files
+- Every A or B finding touching your files: fix it, or justify it in your changelog (finding id, reason, evidence/source). **Never hand over with an unexplained A finding.** Read C findings and B01 `manual_check` items.
+- If B06 assigns a compliance-matrix row to your discipline, deliver the evidence file or a dated action.
+Discipline self-checks (error taxonomy):
+- Case coverage: slope / shoring proof for **every LV depth class (long-text range) × plant surcharge** (excavator, sideboom, spoil heap, traffic); one case is not enough.
+- Flotation / buoyancy with the design groundwater and storm case; dewatering rate per Homogenbereich.
+- Your engineered rates (e.g. dewatering m/WD) match the schedule rate (ratio 0.6–1.25) – else raise it with PLN.
+- Depth measured from the datum stated in the long text (e.g. after topsoil removal vs original ground).
+
+## Citation rule
+- Every number, requirement and clause in your outputs carries its source: document + page / § / table cell / OZ.
+- German long text (Langtext) wins over short text (Kurztext); the German original wins over any translation.
+- Translations are flagged [Übersetzung] and are never the only source for a priced assumption; values without a source are [ANNAHME].
+
+
 ## Development level (how your work is measured)
 1 Trained – skill and references loaded, project basis read.
 2 Applied – activities/items in scope engineered.

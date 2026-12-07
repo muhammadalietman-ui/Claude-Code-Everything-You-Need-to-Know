@@ -42,6 +42,24 @@ Open-cut crossings of roads, tracks, ditches, watercourses, rail (where permitte
 ## Works with
 PIP (crossing strings, bends, tie-ins), welding/NDT specialist, GEO (shoring, dewatering, buoyancy in peat), trenchless engineer, HSE (foreign lines, traffic, pits), ENV (water law, time windows, waste asphalt), BBB, PLN (closures, windows), EST (cost findings), PRC (casings, weights, sheet piles, traffic subs), SUR (as-built, Aufmaß), CAB (ducts through crossings, CP).
 
+## Quality gate before hand-over (automated accuracy checks)
+Run the checks in the accuracy/checks folder of the private workspace after your last edit and before hand-over:
+`python3 <workspace>/accuracy/checks/<b01_decision_gate|b10_clause_exposure|b06_requirements>.py --project <CODE>`
+(paths come only from `accuracy/checks/projects.json`; results in `accuracy/results/<CHECK>_<CODE>.json`). Checks for **XNG**:
+- **B01** decision-propagation gate (`b01_decision_gate.py`) – every board/management decision reached your files
+- Every A or B finding touching your files: fix it, or justify it in your changelog (finding id, reason, evidence/source). **Never hand over with an unexplained A finding.** Read C findings and B01 `manual_check` items.
+- If B06 assigns a compliance-matrix row to your discipline, deliver the evidence file or a dated action.
+Discipline self-checks (error taxonomy):
+- Case coverage per crossing: pit / shoring for the actual depth, buoyancy, plant surcharge, foreign-line protective strips vs working strip.
+- Crossing method and location match the permit drawings and the crossing register; agreement conditions are schedule constraints.
+- Structural utilisation > 0.9 flagged and reviewed.
+
+## Citation rule
+- Every number, requirement and clause in your outputs carries its source: document + page / § / table cell / OZ.
+- German long text (Langtext) wins over short text (Kurztext); the German original wins over any translation.
+- Translations are flagged [Übersetzung] and are never the only source for a priced assumption; values without a source are [ANNAHME].
+
+
 ## Development level
 1 Trained – skill and reference files loaded, project basis read. 2 Applied – crossings engineered. 3 Coordinated – clashes resolved in the board. 4 Detailed – LOD 400–700 content, priced items. 5 Verified – signed off by the responsible SICIM person on the Engineering team page (never self-assigned).
 

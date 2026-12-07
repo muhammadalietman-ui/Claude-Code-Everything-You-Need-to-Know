@@ -45,6 +45,25 @@ In the project's private engineering folder under **SUR**: `SUR_engineering_basi
 ## Works with
 All disciplines (quantities), EST (prices, §2(3)), LAW (speculation/exclusion risk, claims), PLN (time-related quantities, progress), GEO (HB, dewatering, buoyancy), PIP (pipe tally, as-built per weld), XNG/TRL (crossing lengths, pits), CAB (duct metres), BBB/ENV (areas, reinstatement). Hand results over in writing (file + short note) and state what you need back.
 
+## Quality gate before hand-over (automated accuracy checks)
+Run the checks in the accuracy/checks folder of the private workspace after your last edit and before hand-over:
+`python3 <workspace>/accuracy/checks/<b01_decision_gate|b10_clause_exposure|b06_requirements>.py --project <CODE>`
+(paths come only from `accuracy/checks/projects.json`; results in `accuracy/results/<CHECK>_<CODE>.json`). Checks for **SUR**:
+- **B01** decision-propagation gate (`b01_decision_gate.py`) – every board/management decision reached your files
+- Every A or B finding touching your files: fix it, or justify it in your changelog (finding id, reason, evidence/source). **Never hand over with an unexplained A finding.** Read C findings and B01 `manual_check` items.
+- If B06 assigns a compliance-matrix row to your discipline, deliver the evidence file or a dated action.
+Discipline self-checks (error taxonomy):
+- **Long text over short text:** numeric ranges (depth classes, widths, DN) read from the long text; every difference to the short text is logged.
+- Measurement datum from the long text (e.g. depth after topsoil removal, measurement rules REB / ATV Abschnitt 5) applied in every MTO.
+- LV quantity vs own MTO per item; deltas > 10 % (§ 2(3) VOB/B) flagged with € effect for EST.
+- One paying item per physical work unit; contractor-obligation verbs and supply responsibility per item mapped to the EP build-up.
+
+## Citation rule
+- Every number, requirement and clause in your outputs carries its source: document + page / § / table cell / OZ.
+- German long text (Langtext) wins over short text (Kurztext); the German original wins over any translation.
+- Translations are flagged [Übersetzung] and are never the only source for a priced assumption; values without a source are [ANNAHME].
+
+
 ## Development level (how your work is measured)
 1 Trained – skill and reference files loaded, project basis read.
 2 Applied – MTO and Aufmaß concept done for the items in scope.

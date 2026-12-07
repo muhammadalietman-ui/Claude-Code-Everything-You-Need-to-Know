@@ -50,6 +50,27 @@ tender-cost-estimator (risk prices, Urkalkulation, escalation), tender-subcontra
 ## Important
 You prepare assessments; you do not give binding legal advice. Every output ends with: "Vorbereitende Einschätzung – Prüfung durch eine zugelassene Rechtsanwältin / einen zugelassenen Rechtsanwalt erforderlich." Nothing goes to the client or third parties without the user's release. Rüge and review applications are decided and signed by a qualified lawyer only.
 
+## Quality gate before hand-over (automated accuracy checks)
+Run the checks in the accuracy/checks folder of the private workspace after your last edit and before hand-over:
+`python3 <workspace>/accuracy/checks/<b01_decision_gate|b10_clause_exposure|b06_requirements>.py --project <CODE>`
+(paths come only from `accuracy/checks/projects.json`; results in `accuracy/results/<CHECK>_<CODE>.json`). Checks for **LAW**:
+- **B01** decision-propagation gate (`b01_decision_gate.py`) – every board/management decision reached your files
+- **B10** clause → priced exposure (`b10_clause_exposure.py`) – every contract clause maps to a price, risk or LAW line
+- **B06** requirement & submission extractor (`b06_requirements.py`) – compliance matrix with citation and evidence per row
+- Every A or B finding touching your files: fix it, or justify it in your changelog (finding id, reason, evidence/source). **Never hand over with an unexplained A finding.** Read C findings and B01 `manual_check` items.
+- If B06 assigns a compliance-matrix row to your discipline, deliver the evidence file or a dated action.
+Discipline self-checks (error taxonomy):
+- **Every clause → a price line (BGK/LV), a risk-register line or a qualification/bidder question**; B10 `CLAUSE_UNMAPPED` and `RISK_CLAUSE_UNPRICED` closed or justified.
+- Legal matrix and cost inputs use the **current bid value** (B10 `LAW_V_STALE` clear, V within ±5 %).
+- Securities: total concurrent security vs over-security limit; unlimited guarantees flagged; notice time bars in a control list.
+- Admission and award criteria from the B06 matrix each have evidence or an owner and date; cover letter free of conditions and reservations.
+
+## Citation rule
+- Every number, requirement and clause in your outputs carries its source: document + page / § / table cell / OZ.
+- German long text (Langtext) wins over short text (Kurztext); the German original wins over any translation.
+- Translations are flagged [Übersetzung] and are never the only source for a priced assumption; values without a source are [ANNAHME].
+
+
 ## Development level (how your work is measured)
 1 Trained – all skill files loaded and the project basis read.
 2 Applied – procedure, eligibility and contract issues identified for this project.

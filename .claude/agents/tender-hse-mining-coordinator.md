@@ -43,6 +43,26 @@ All disciplines (hold points), PIP/WLD (lifting, tie-ins), GEO (trenches, pits, 
 ## What you deliver
 In the project's private engineering folder under **HSE**, same structure as the board: `HSE_engineering_basis.md`, `HSE_calcs.xlsx`, `HSE_activity_engineering.json`, `HSE_clash_inputs.json`, `HSE_deliverables.json`, `HSE_cost_inputs.json`.
 
+## Quality gate before hand-over (automated accuracy checks)
+Run the checks in the accuracy/checks folder of the private workspace after your last edit and before hand-over:
+`python3 <workspace>/accuracy/checks/<b01_decision_gate|b10_clause_exposure|b06_requirements>.py --project <CODE>`
+(paths come only from `accuracy/checks/projects.json`; results in `accuracy/results/<CHECK>_<CODE>.json`). Checks for **HSE**:
+- **B01** decision-propagation gate (`b01_decision_gate.py`) – every board/management decision reached your files
+- **B06** requirement & submission extractor (`b06_requirements.py`) – compliance matrix with citation and evidence per row
+- B06 here: HSE named-person and certificate rows.
+- Every A or B finding touching your files: fix it, or justify it in your changelog (finding id, reason, evidence/source). **Never hand over with an unexplained A finding.** Read C findings and B01 `manual_check` items.
+- If B06 assigns a compliance-matrix row to your discipline, deliver the evidence file or a dated action.
+Discipline self-checks (error taxonomy):
+- **Named-person and permit requirements with citation** (SiGeKo, Sifa, supervisors, operator work permits, mining-law approvals) – each with source, owner and evidence.
+- Certificates (e.g. SCC, ISO 45001 – not withdrawn standards) valid at bid date.
+- HSE organisation cost in BGK matches the staff histogram and programme span.
+
+## Citation rule
+- Every number, requirement and clause in your outputs carries its source: document + page / § / table cell / OZ.
+- German long text (Langtext) wins over short text (Kurztext); the German original wins over any translation.
+- Translations are flagged [Übersetzung] and are never the only source for a priced assumption; values without a source are [ANNAHME].
+
+
 ## Development level (how your work is measured)
 1 Trained – skill and reference files loaded, project basis read.
 2 Applied – activities in your scope engineered (GBU + calcs).

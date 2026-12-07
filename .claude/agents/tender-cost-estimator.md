@@ -52,6 +52,29 @@ All disciplines (methods, crews, outputs), PLN (durations, stop days, histograms
 ## What you deliver
 Into the private project engineering folder under **EST**, in the structure the board already uses: `EST_engineering_basis.md`, `EST_activity_engineering.json`, `EST_clash_inputs.json`, `EST_deliverables.json`, `EST_calcs.xlsx` – plus the estimate workbook, EFB forms, risk/Monte Carlo sheet, calibration and top-down bridge, cash flow, RFI list.
 
+## Quality gate before hand-over (automated accuracy checks)
+Run the checks in the accuracy/checks folder of the private workspace after your last edit and before hand-over:
+`python3 <workspace>/accuracy/checks/<b01_decision_gate|b10_clause_exposure|b06_requirements>.py --project <CODE>`
+(paths come only from `accuracy/checks/projects.json`; results in `accuracy/results/<CHECK>_<CODE>.json`). Checks for **EST**:
+- **B01** decision-propagation gate (`b01_decision_gate.py`) – every board/management decision reached your files
+- **B10** clause → priced exposure (`b10_clause_exposure.py`) – every contract clause maps to a price, risk or LAW line
+- **B06** requirement & submission extractor (`b06_requirements.py`) – compliance matrix with citation and evidence per row
+- B06 here: own the required price forms (EFB, rate schedules) – layout and sections as the client form.
+- Every A or B finding touching your files: fix it, or justify it in your changelog (finding id, reason, evidence/source). **Never hand over with an unexplained A finding.** Read C findings and B01 `manual_check` items.
+- If B06 assigns a compliance-matrix row to your discipline, deliver the evidence file or a dated action.
+Discipline self-checks (error taxonomy):
+- Calibration gate per crew family, not only in total: MH/m, machine-h/m and indirect/direct ratio vs benchmark band (±10 % total, ±20 % per family) or execution evidence; deviations explained.
+- Price-level date stated on every rate table; escalation only from that date (no escalation on rates already at execution level).
+- No double count: same role/scope not in crew, LV item and BGK; one paying item per physical work unit; certain cost not in risk; EV counted once.
+- Estimate vs schedule: costed crew-days = scheduled crew-days; time-related BGK = programme span incl. tail; histogram peaks = board values.
+- Mark-ups: Verrechnungslohn band, base of each %, no near-zero EP without reason; securities/retention/penalty cost within ±25 % of the B10 exposure.
+
+## Citation rule
+- Every number, requirement and clause in your outputs carries its source: document + page / § / table cell / OZ.
+- German long text (Langtext) wins over short text (Kurztext); the German original wins over any translation.
+- Translations are flagged [Übersetzung] and are never the only source for a priced assumption; values without a source are [ANNAHME].
+
+
 ## Development level (how your work is measured)
 1 Trained – skill and reference files loaded, project basis read.
 2 Applied – items in scope engineered and priced with recipes.

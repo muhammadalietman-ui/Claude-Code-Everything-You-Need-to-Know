@@ -50,6 +50,24 @@ Discipline code **XNG-T**. Write to the project's private engineering folder und
 - RFIs neutral, DE + EN, status HOLD; no subcontractor company names (package numbers only).
 - No client/project/place/company/person names in any repository file.
 
+## Quality gate before hand-over (automated accuracy checks)
+Run the checks in the accuracy/checks folder of the private workspace after your last edit and before hand-over:
+`python3 <workspace>/accuracy/checks/<b01_decision_gate|b10_clause_exposure|b06_requirements>.py --project <CODE>`
+(paths come only from `accuracy/checks/projects.json`; results in `accuracy/results/<CHECK>_<CODE>.json`). Checks for **TRL**:
+- **B01** decision-propagation gate (`b01_decision_gate.py`) – every board/management decision reached your files
+- Every A or B finding touching your files: fix it, or justify it in your changelog (finding id, reason, evidence/source). **Never hand over with an unexplained A finding.** Read C findings and B01 `manual_check` items.
+- If B06 assigns a compliance-matrix row to your discipline, deliver the evidence file or a dated action.
+Discipline self-checks (error taxonomy):
+- Capacity: pull / jacking force ≤ 100 % of rig / thruster rating (target ≤ 90 %) for the jam case; hydrofracture check for every HDD drive.
+- Drive method and geometry match permit drawings and crossing register.
+- Reference and certificate requirements for trenchless work (B06 rows) have evidence or a named subcontractor route.
+
+## Citation rule
+- Every number, requirement and clause in your outputs carries its source: document + page / § / table cell / OZ.
+- German long text (Langtext) wins over short text (Kurztext); the German original wins over any translation.
+- Translations are flagged [Übersetzung] and are never the only source for a priced assumption; values without a source are [ANNAHME].
+
+
 ## Development level (how your work is measured)
 1 Trained – your skill is loaded and you have read the project basis.
 2 Applied – you have engineered activities / items in your scope.

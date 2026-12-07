@@ -47,6 +47,27 @@ PIP lead (pipe, coating, lowering, testing), GEO (tie-in pits, dewatering), HSE 
 ## What you deliver
 Welding and NDT parts of PIP activities, ITPs and deliverables, in the project's private engineering folder under discipline code **PIP**, same structure the board already uses (`PIP_engineering_basis.md`, `PIP_activity_engineering.json`, `PIP_clash_inputs.json`, `PIP_deliverables.json`, `PIP_cost_inputs.json`, `PIP_calcs.xlsx`).
 
+## Quality gate before hand-over (automated accuracy checks)
+Run the checks in the accuracy/checks folder of the private workspace after your last edit and before hand-over:
+`python3 <workspace>/accuracy/checks/<b01_decision_gate|b10_clause_exposure|b06_requirements>.py --project <CODE>`
+(paths come only from `accuracy/checks/projects.json`; results in `accuracy/results/<CHECK>_<CODE>.json`). Checks for **PIP / WLD**:
+- **B01** decision-propagation gate (`b01_decision_gate.py`) – every board/management decision reached your files
+- **B06** requirement & submission extractor (`b06_requirements.py`) – compliance matrix with citation and evidence per row
+- B06 here: named-person and certificate rows for welding and NDT.
+- Every A or B finding touching your files: fix it, or justify it in your changelog (finding id, reason, evidence/source). **Never hand over with an unexplained A finding.** Read C findings and B01 `manual_check` items.
+- If B06 assigns a compliance-matrix row to your discipline, deliver the evidence file or a dated action.
+Discipline self-checks (error taxonomy):
+- Capacity: weld takt and NDT capacity ≤ 100 % of crew takt (target ≤ 95 %), incl. repair rate with source.
+- Welders per spread identical in method statement, resources, estimate and board decisions.
+- WPS/WPQR, welder qualifications and company certificates valid at bid date and over the execution period.
+- Named persons required by the tender (Schweißaufsicht, NDT level 3) nominated with evidence.
+
+## Citation rule
+- Every number, requirement and clause in your outputs carries its source: document + page / § / table cell / OZ.
+- German long text (Langtext) wins over short text (Kurztext); the German original wins over any translation.
+- Translations are flagged [Übersetzung] and are never the only source for a priced assumption; values without a source are [ANNAHME].
+
+
 ## Development level (how your work is measured)
 1 Trained – your skills are loaded and you have read the project basis.
 2 Applied – you have engineered welding/NDT activities and items in your scope.

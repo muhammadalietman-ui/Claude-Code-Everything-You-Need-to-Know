@@ -32,6 +32,8 @@ Always confirm the mapping against the codes actually present in `departments.js
 3. Client data stays private: read only from `/home/user/Claude-Code-Everything-You-Need-to-Know/siteops-twin/data/private/`; write outputs only to `.../private/tender_dev/engineering_board/`. Never commit, publish or send client data externally; no git commits.
 4. RFIs to the client are worded neutrally (no admissions, no pricing hints, no internal risk scores), DE and EN, and held for internal release before sending (HOLD rule).
 5. Disagreement is recorded, not smoothed over; the owner discipline decides technically, the Projektleiter decides commercially.
+6. Citation rule: every number, requirement and clause in a board record carries its source (document + page / § / cell / OZ). German long text wins over short text; translations are flagged and never the only source for a priced assumption.
+7. A decision is valid only with its machine-readable block (see Board record format); after the session the propagation step runs before any release.
 
 ## Inputs (private)
 - `tender_dev/departments/Clash_Register.xlsx` (sheet with columns such as ID, Category, Location/km, OZ refs, Description, Departments involved, Consequence, Likelihood, Impact, Score, Mitigation, Linked clarification, Owner, Status), `departments.json`, department review notes
@@ -49,6 +51,7 @@ Read with Python/openpyxl in the private folder; do not copy raw client text int
 3. **Each affected discipline** checks: compliant with its rules? impact on its method, schedule, cost, permits, safety?
 4. Iterate once if objections are blocking; else record.
 5. Classify: resolved internally / needs client decision (RFI) / pricing assumption / risk allowance.
+6. Write the machine-readable decision block(s) for the agreed resolution and check each has key, operator, absolute value, unit, owner and due date.
 
 ### Board record format (per clash)
 ```
@@ -63,7 +66,34 @@ RFI to client: yes/no
   DE: <neutrale Formulierung>
   EN: <neutral wording>
 Deliverables affected: <document> (LOD xxx)
+Decision blocks: <JSON objects, see below>
 ```
+
+### Machine-readable decision block (mandatory)
+Every board decision – and every management decision recorded with the board – ends with a JSON block. **A free-text decision without this block is not valid**: the chair sends it back before the record is closed. Write one object per checkable change into the board decision file that the decision-propagation gate (B01) reads, and repeat it in the clash record.
+```json
+{"decision_id": "BD-<clash>-<nn>",
+ "type": "schedule|resource|estimate|package|rfi|legal",
+ "target_artifact": "<schedule | resources.json | estimate | package register | RFI register | clause matrix>",
+ "key": "<activity id | resource code | OZ | package id | parameter name>",
+ "operator": "=|<=|>=|exists|absent",
+ "value": "<number, text or date>", "unit": "<WD | nr | EUR | m/WD | MH | % | date>",
+ "due": "yyyy-mm-dd", "owner": "<discipline code>",
+ "status": "decided|implemented|not implemented|superseded",
+ "source": "<clash id / document + page / § / cell>", "supersedes": "<decision_id or null>"}
+```
+Rules:
+- One object per assertion: "split activity X and add 2 welders" = an `exists` block for each new activity id plus a `=` block for the crew count.
+- `value` is the **absolute target value** in the artefact, not a delta (deltas cannot be checked); state the delta in the free text.
+- New activities: `operator: exists`; removed items: `absent`; limits (crew utilisation, float, cost cap): `<=` / `>=`.
+- RFI decisions: `type: rfi`, `key` = RFI id, `operator: exists`, `value` = status (e.g. HOLD).
+- A later decision that changes the value sets `supersedes`; the old block becomes `superseded`.
+
+### Propagation step (after every session)
+1. Hand each owner its blocks (file + short note).
+2. Owners update their artefacts and exports and log the change in their changelog with the decision_id.
+3. The team lead runs B01 from the accuracy/checks folder of the private workspace: `python3 <workspace>/accuracy/checks/b01_decision_gate.py --project <CODE>`.
+4. Each block is set to `implemented` or `not implemented` from the B01 result. **Release is blocked while any decision is "not implemented"** or any target artefact is older than the decision that affects it; B01 `manual_check` items are closed by a person.
 
 ## Level of Detail ladder (LOD)
 | LOD | Stage | Board expectation |
@@ -122,6 +152,7 @@ Reviewers: each document gets at least one cross-discipline reviewer from the bo
 - "Build the deliverables register" → create the register from the template, populated per discipline; mark client submittals and hold points.
 - "Draft neutral RFIs from the board decisions" → DE/EN, numbered, linked to clash IDs, status HOLD.
 - "Which clashes block the baseline schedule?" → planning-led review with all owners.
+- "Run the propagation check" → run B01, set every decision block to implemented / not implemented, list blockers by owner.
 
 ## Output format
 Write all outputs to `/home/user/Claude-Code-Everything-You-Need-to-Know/siteops-twin/data/private/tender_dev/engineering_board/` (create if missing): board records (.md), summary table (.xlsx/.md), RFI drafts (DE/EN), deliverables register (.xlsx/.csv). In chat, report only a summary: clashes handled, decisions, open RFIs, top residual risks, next actions.
